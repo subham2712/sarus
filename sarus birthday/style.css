@@ -1,0 +1,3501 @@
+
+/* =====================================================
+   SARU'S BIRTHDAY WEBSITE
+   Premium Romantic UI
+   File: style.css
+
+   EDIT HERE:
+   Main theme colours are controlled through :root.
+===================================================== */
+
+
+/* =====================================================
+   1. ROOT VARIABLES & RESET
+===================================================== */
+
+:root {
+    --pink: #f5a6bd;
+    --pink-dark: #e879a0;
+    --pink-light: #ffe3ed;
+    --pink-pale: #fff3f7;
+
+    --lavender: #c7b6f5;
+    --lavender-light: #eee8ff;
+
+    --cream: #fffaf5;
+    --white: #ffffff;
+
+    --text: #493443;
+    --text-light: #927b8c;
+    --text-dark: #352536;
+
+    --gold: #d9ad70;
+
+    --gradient-main: linear-gradient(
+        135deg,
+        #ffe4ed,
+        #eee7ff,
+        #fff3f1
+    );
+
+    --gradient-button: linear-gradient(
+        135deg,
+        #ed8eae,
+        #b99ae8
+    );
+
+    --gradient-card: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.86),
+        rgba(255,235,244,0.72)
+    );
+
+    --shadow-soft:
+        0 12px 40px rgba(187, 121, 157, 0.12);
+
+    --shadow-medium:
+        0 20px 60px rgba(187, 121, 157, 0.18);
+
+    --radius-small: 14px;
+    --radius-medium: 24px;
+    --radius-large: 36px;
+
+    --font-heading: "Playfair Display", serif;
+    --font-body: "Poppins", sans-serif;
+    --font-script: "Great Vibes", cursive;
+
+    --transition: 0.35s ease;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+
+body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+body.no-scroll {
+    overflow: hidden;
+}
+
+
+button,
+input {
+    font: inherit;
+}
+
+
+button {
+    cursor: pointer;
+    border: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--pink-dark);
+    outline-offset: 4px;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+::selection {
+    background: var(--pink);
+    color: white;
+}
+
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =====================================================
+   2. GLOBAL BACKGROUND
+===================================================== */
+
+.background-effects {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -2;
+}
+
+
+.gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.32;
+    animation: orbFloat 14s ease-in-out infinite alternate;
+}
+
+
+.orb-one {
+    width: 400px;
+    height: 400px;
+    background: #f5b5ce;
+    top: -150px;
+    left: -120px;
+}
+
+
+.orb-two {
+    width: 450px;
+    height: 450px;
+    background: #c8b8f7;
+    bottom: 10%;
+    right: -180px;
+    animation-delay: -5s;
+}
+
+
+.orb-three {
+    width: 300px;
+    height: 300px;
+    background: #ffe3c9;
+    top: 45%;
+    left: 25%;
+    animation-delay: -8s;
+}
+
+
+@keyframes orbFloat {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(70px, -50px) scale(1.2);
+    }
+}
+
+
+/* =====================================================
+   3. PROGRESS BAR
+===================================================== */
+
+#progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    z-index: 10000;
+
+    background: linear-gradient(
+        90deg,
+        #ed8eae,
+        #c0a2f5,
+        #f7b8c9
+    );
+
+    box-shadow: 0 0 12px rgba(232, 121, 160, 0.5);
+}
+
+
+/* =====================================================
+   4. INTRO SCREEN
+===================================================== */
+
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(circle at 50% 40%, #fff 0%, transparent 35%),
+        linear-gradient(145deg, #ffe5ee, #e9e0ff, #fff4ed);
+
+    overflow: hidden;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+
+.intro-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+    padding: 25px;
+    max-width: 550px;
+    animation: introAppear 1.3s ease both;
+}
+
+
+@keyframes introAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+.intro-heart {
+    font-size: 85px;
+    color: var(--pink-dark);
+
+    animation: heartbeat 1.5s ease-in-out infinite;
+
+    filter: drop-shadow(0 0 20px rgba(232,121,160,0.5));
+
+    margin-bottom: 25px;
+}
+
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.16);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.12);
+    }
+}
+
+
+.intro-small {
+    color: var(--text-light);
+    letter-spacing: 3px;
+    font-size: 10px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+
+.intro-title {
+    font-family: var(--font-heading);
+    font-size: clamp(38px, 8vw, 65px);
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.2;
+}
+
+
+.intro-title span {
+    display: block;
+    font-family: var(--font-script);
+    font-size: 1.5em;
+    color: var(--pink-dark);
+}
+
+
+.intro-description {
+    margin: 22px 0 35px;
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+
+.intro-footer {
+    margin-top: 28px;
+    color: var(--text-light);
+    font-size: 11px;
+}
+
+
+.intro-floating-hearts span {
+    position: absolute;
+    bottom: -50px;
+    color: rgba(232,121,160,0.5);
+    font-size: 35px;
+    animation: introFloat 8s linear infinite;
+}
+
+
+.intro-floating-hearts span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+
+.intro-floating-hearts span:nth-child(2) {
+    left: 30%;
+    animation-delay: 2s;
+}
+
+
+.intro-floating-hearts span:nth-child(3) {
+    left: 55%;
+    animation-delay: 4s;
+}
+
+
+.intro-floating-hearts span:nth-child(4) {
+    left: 75%;
+    animation-delay: 1s;
+}
+
+
+.intro-floating-hearts span:nth-child(5) {
+    left: 90%;
+    animation-delay: 3s;
+}
+
+
+@keyframes introFloat {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* =====================================================
+   5. BUTTONS
+===================================================== */
+
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 15px 27px;
+    border-radius: 50px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+
+.primary-button {
+    color: white;
+    background: var(--gradient-button);
+
+    box-shadow:
+        0 10px 25px rgba(221, 128, 166, 0.25);
+}
+
+
+.primary-button:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 15px 35px rgba(221, 128, 166, 0.4);
+}
+
+
+.primary-button:active,
+.secondary-button:active {
+    transform: scale(0.96);
+}
+
+
+.primary-button svg,
+.secondary-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+.secondary-button {
+    color: var(--pink-dark);
+    background: white;
+    border: 1px solid #f5d2df;
+}
+
+
+.secondary-button:hover {
+    background: var(--pink-pale);
+    transform: translateY(-3px);
+}
+
+
+.secondary-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+.text-button {
+    background: none;
+    color: var(--text-light);
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 11px;
+    padding: 12px;
+}
+
+
+.text-button:hover {
+    color: var(--pink-dark);
+}
+
+
+/* =====================================================
+   6. MAIN CONTENT & SECTIONS
+===================================================== */
+
+.main-content {
+    opacity: 1;
+    animation: mainReveal 1s ease both;
+}
+
+
+@keyframes mainReveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+.section {
+    position: relative;
+    width: 100%;
+    padding: 110px 7%;
+    overflow: hidden;
+}
+
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 65px;
+}
+
+
+.eyebrow {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--pink-dark);
+    margin-bottom: 18px;
+}
+
+
+.section-heading h2 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: clamp(30px, 5vw, 49px);
+    line-height: 1.3;
+    color: var(--text-dark);
+}
+
+
+.section-heading h2 span {
+    color: var(--pink-dark);
+    font-style: italic;
+}
+
+
+.section-heading p {
+    margin-top: 17px;
+    color: var(--text-light);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   7. STICKY NAVIGATION
+===================================================== */
+
+.mini-nav {
+    position: fixed;
+    z-index: 1000;
+
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(92%, 800px);
+    height: 65px;
+
+    padding: 0 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(255,255,255,0.8);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-radius: 50px;
+    box-shadow: var(--shadow-soft);
+}
+
+
+.nav-logo {
+    font-family: var(--font-script);
+    font-size: 32px;
+    color: var(--pink-dark);
+}
+
+
+.nav-logo span {
+    color: var(--lavender);
+}
+
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+
+.nav-links a {
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: var(--transition);
+}
+
+
+.nav-links a svg {
+    width: 18px;
+    height: 18px;
+}
+
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--pink-dark);
+    transform: translateY(-3px);
+}
+
+
+.music-toggle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--pink-pale);
+    color: var(--pink-dark);
+}
+
+
+.music-toggle svg {
+    width: 17px;
+}
+
+
+/* =====================================================
+   8. HERO SECTION
+===================================================== */
+
+.hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding-top: 150px;
+    padding-bottom: 100px;
+
+    background:
+        radial-gradient(circle at 50% 35%, rgba(255,255,255,0.9), transparent 55%),
+        linear-gradient(135deg, #ffeaf0, #eee7ff, #fff5ed);
+}
+
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 850px;
+}
+
+
+.hero-pretitle {
+    color: var(--text-light);
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(40px, 7vw, 80px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text-dark);
+}
+
+
+.hero-title > span:first-of-type {
+    color: var(--pink-dark);
+}
+
+
+.hero-heart {
+    display: inline-block;
+    color: var(--pink-dark);
+    animation: heartbeat 1.5s infinite;
+}
+
+
+.hero-nickname {
+    font-family: var(--font-script);
+    font-size: clamp(42px, 7vw, 75px);
+    color: #b59be8;
+    font-weight: 400;
+    margin: 10px 0 25px;
+}
+
+
+.hero-description {
+    max-width: 490px;
+    margin: 0 auto 30px;
+
+    font-size: 13px;
+    line-height: 2;
+    color: var(--text-light);
+}
+
+
+.hero-age {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+
+.hero-age > span {
+    font-family: var(--font-heading);
+    font-size: 65px;
+    line-height: 1;
+    color: var(--pink-dark);
+}
+
+
+.hero-age div {
+    text-align: left;
+}
+
+
+.hero-age p {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--text-light);
+}
+
+
+.hero-bottom-text {
+    margin-top: 35px;
+    font-size: 10px;
+    color: var(--text-light);
+}
+
+
+.hero-scroll-indicator {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 38px;
+    border: 1px solid rgba(180,130,160,0.5);
+    border-radius: 20px;
+}
+
+
+.hero-scroll-indicator span {
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 4px;
+    height: 8px;
+    border-radius: 5px;
+    background: var(--pink-dark);
+    animation: scrollDot 1.5s infinite;
+}
+
+
+@keyframes scrollDot {
+    to {
+        transform: translate(-50%, 14px);
+        opacity: 0;
+    }
+}
+
+
+.hero-floating-elements span {
+    position: absolute;
+    z-index: 1;
+    color: rgba(220,140,177,0.45);
+    font-size: 35px;
+    animation: floating 7s ease-in-out infinite;
+}
+
+
+.hero-floating-elements span:nth-child(1) {
+    top: 18%;
+    left: 12%;
+}
+
+
+.hero-floating-elements span:nth-child(2) {
+    top: 30%;
+    right: 15%;
+    animation-delay: -2s;
+}
+
+
+.hero-floating-elements span:nth-child(3) {
+    bottom: 20%;
+    left: 20%;
+    animation-delay: -4s;
+}
+
+
+.hero-floating-elements span:nth-child(4) {
+    bottom: 25%;
+    right: 20%;
+    animation-delay: -1s;
+}
+
+
+.hero-floating-elements span:nth-child(5) {
+    top: 12%;
+    right: 40%;
+    animation-delay: -3s;
+}
+
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-25px) rotate(15deg);
+    }
+}
+
+
+/* =====================================================
+   9. COUNTDOWN
+===================================================== */
+
+.countdown-section {
+    background: linear-gradient(
+        180deg,
+        #fffaf5,
+        #fff0f5
+    );
+}
+
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+
+    max-width: 700px;
+    margin: auto;
+}
+
+
+.countdown-card {
+    padding: 28px 12px;
+    border-radius: var(--radius-medium);
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.9);
+
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+}
+
+
+.countdown-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-medium);
+}
+
+
+.countdown-card span {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(30px, 5vw, 48px);
+    color: var(--pink-dark);
+}
+
+
+.countdown-card small {
+    color: var(--text-light);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+.countdown-message {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 30px;
+}
+
+
+.relationship-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+
+    max-width: 700px;
+    margin: 65px auto 0;
+}
+
+
+.stat-card {
+    padding: 30px 15px;
+    text-align: center;
+
+    border-radius: var(--radius-medium);
+
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-soft);
+}
+
+
+.stat-card svg {
+    color: var(--pink-dark);
+    width: 25px;
+    margin: 0 auto 15px;
+}
+
+
+.stat-card span {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 35px;
+    color: var(--text-dark);
+}
+
+
+.stat-card p {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 8px;
+}
+
+
+/* =====================================================
+   10. BIRTHDAY CAKE
+===================================================== */
+
+.cake-section {
+    background: #fffaf7;
+    text-align: center;
+}
+
+
+.cake-container {
+    max-width: 600px;
+    margin: auto;
+    padding: 35px 20px;
+
+    background: rgba(255,255,255,0.75);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-soft);
+}
+
+
+.birthday-cake {
+    position: relative;
+    width: 250px;
+    height: 240px;
+    margin: 60px auto 25px;
+}
+
+
+.cake-bottom,
+.cake-middle,
+.cake-top {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 15px 15px 9px 9px;
+    background: linear-gradient(180deg, #ffc2d4, #ef8fac);
+    box-shadow: 0 8px 20px rgba(211,125,157,0.2);
+}
+
+
+.cake-bottom {
+    bottom: 15px;
+    width: 240px;
+    height: 75px;
+}
+
+
+.cake-middle {
+    bottom: 90px;
+    width: 205px;
+    height: 65px;
+    background: linear-gradient(180deg, #fff1f4, #f5bed5);
+}
+
+
+.cake-top {
+    bottom: 155px;
+    width: 170px;
+    height: 40px;
+    background: linear-gradient(180deg, #fff8fc, #f8c5db);
+    border-radius: 50% 50% 8px 8px;
+}
+
+
+.cake-top::after {
+    content: "♡";
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    transform: translateX(-50%);
+    color: var(--pink-dark);
+    font-size: 22px;
+}
+
+
+.cake-plate {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 265px;
+    height: 15px;
+    border-radius: 50%;
+    background: #e9d9ec;
+}
+
+
+.cake-candles {
+    position: absolute;
+    z-index: 5;
+    bottom: 195px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 35px;
+}
+
+
+.candle {
+    position: relative;
+    width: 10px;
+    height: 45px;
+    background: repeating-linear-gradient(
+        45deg,
+        #fff 0px,
+        #fff 5px,
+        #f2a4c1 5px,
+        #f2a4c1 10px
+    );
+    border-radius: 3px;
+}
+
+
+.flame {
+    position: absolute;
+    top: -23px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 12px;
+    height: 19px;
+
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+
+    background: linear-gradient(
+        180deg,
+        #fff8b0,
+        #ff9c38,
+        #ff5b38
+    );
+
+    opacity: 0;
+    transform-origin: center bottom;
+}
+
+
+.candle.lit .flame {
+    opacity: 1;
+    animation: flameDance 0.45s ease-in-out infinite alternate;
+}
+
+
+@keyframes flameDance {
+    from {
+        transform: translateX(-50%) rotate(-8deg) scale(1);
+    }
+
+    to {
+        transform: translateX(-50%) rotate(8deg) scale(1.1);
+    }
+}
+
+
+.cake-sparkles {
+    color: var(--gold);
+    letter-spacing: 15px;
+    animation: sparkle 2s infinite;
+}
+
+
+@keyframes sparkle {
+    50% {
+        opacity: 0.4;
+        transform: scale(1.1);
+    }
+}
+
+
+#cake-instruction {
+    color: var(--text-light);
+    font-size: 12px;
+    margin: 20px 0;
+}
+
+
+.cake-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+
+.cake-wish {
+    font-family: var(--font-script);
+    color: var(--pink-dark);
+    font-size: 35px;
+    margin-top: 20px;
+}
+
+
+/* =====================================================
+   11. TIMELINE
+===================================================== */
+
+.story-section {
+    background: linear-gradient(
+        180deg,
+        #fff4f6,
+        #f8f2ff
+    );
+}
+
+
+.timeline {
+    position: relative;
+    max-width: 850px;
+    margin: auto;
+}
+
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 25px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(
+        var(--pink),
+        var(--lavender),
+        var(--pink)
+    );
+}
+
+
+.timeline-item {
+    position: relative;
+    padding-left: 75px;
+    margin-bottom: 55px;
+}
+
+
+.timeline-marker {
+    position: absolute;
+    left: 7px;
+    top: 10px;
+
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    color: white;
+    background: var(--gradient-button);
+
+    box-shadow: 0 5px 18px rgba(220,130,170,0.3);
+
+    z-index: 2;
+}
+
+
+.timeline-card {
+    padding: 30px;
+    border-radius: var(--radius-medium);
+
+    background: rgba(255,255,255,0.8);
+    box-shadow: var(--shadow-soft);
+
+    transition: var(--transition);
+}
+
+
+.timeline-card:hover {
+    transform: translateX(8px);
+    box-shadow: var(--shadow-medium);
+}
+
+
+.timeline-date {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: var(--pink-dark);
+}
+
+
+.timeline-card h3 {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 500;
+    margin: 12px 0;
+}
+
+
+.timeline-card p {
+    color: var(--text-light);
+    font-size: 12px;
+    line-height: 2;
+}
+
+
+.timeline-photo {
+    width: 100%;
+    height: 170px;
+    margin: 20px 0;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+
+.placeholder-photo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #ffe3ed,
+        #eae3ff
+    );
+}
+
+
+.placeholder-photo span {
+    font-size: 40px;
+}
+
+
+.placeholder-photo small {
+    font-size: 11px;
+    color: var(--text-light);
+}
+
+
+/* =====================================================
+   12. PHOTO GALLERY
+===================================================== */
+
+.gallery-section {
+    background: #fffaf5;
+}
+
+
+.photo-gallery {
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+
+.gallery-card {
+    position: relative;
+    padding: 10px;
+    background: white;
+    border-radius: 13px;
+
+    box-shadow: var(--shadow-soft);
+
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    transform-style: preserve-3d;
+}
+
+
+.gallery-card:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    box-shadow: var(--shadow-medium);
+}
+
+
+.gallery-card img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 8px;
+    background: var(--pink-light);
+}
+
+
+.gallery-caption {
+    padding: 15px 5px 8px;
+    text-align: center;
+}
+
+
+.gallery-caption span {
+    color: var(--pink-dark);
+    font-size: 17px;
+}
+
+
+.gallery-caption p {
+    font-family: var(--font-script);
+    font-size: 22px;
+    color: var(--text);
+    margin-top: 5px;
+}
+
+
+/* LIGHTBOX */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+
+    background: rgba(37,20,37,0.94);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 50px;
+}
+
+
+.lightbox img {
+    max-width: min(80vw, 700px);
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 12px;
+
+    animation: lightboxAppear 0.35s ease;
+}
+
+
+@keyframes lightboxAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+#lightbox-close,
+#lightbox-prev,
+#lightbox-next {
+    position: absolute;
+    color: white;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+
+    width: 45px;
+    height: 45px;
+
+    font-size: 30px;
+}
+
+
+#lightbox-close {
+    top: 25px;
+    right: 25px;
+}
+
+
+#lightbox-prev {
+    left: 20px;
+}
+
+
+#lightbox-next {
+    right: 20px;
+}
+
+
+/* =====================================================
+   13. MINI GAMES
+===================================================== */
+
+.games-section {
+    background: linear-gradient(
+        135deg,
+        #fff1f5,
+        #f1ecff
+    );
+}
+
+
+.game-selector {
+    max-width: 900px;
+    margin: 0 auto 35px;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+
+.game-tab {
+    padding: 12px 18px;
+    border-radius: 50px;
+
+    background: white;
+    color: var(--text-light);
+
+    font-size: 11px;
+    font-weight: 500;
+
+    transition: var(--transition);
+}
+
+
+.game-tab:hover,
+.game-tab.active {
+    background: var(--gradient-button);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-soft);
+}
+
+
+.game-panel {
+    max-width: 750px;
+    margin: auto;
+
+    padding: 35px;
+
+    border-radius: var(--radius-large);
+
+    background: rgba(255,255,255,0.85);
+    box-shadow: var(--shadow-soft);
+
+    text-align: center;
+
+    animation: gameAppear 0.4s ease;
+}
+
+
+@keyframes gameAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.game-intro h3 {
+    font-family: var(--font-heading);
+    font-size: 27px;
+    font-weight: 500;
+}
+
+
+.game-intro p {
+    margin: 10px 0 25px;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+
+.game-score {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    font-size: 11px;
+    color: var(--pink-dark);
+    font-weight: 600;
+
+    margin-bottom: 18px;
+}
+
+
+.game-timer {
+    color: var(--text-light);
+}
+
+
+/* GAME 1: CATCH HEARTS */
+
+.catch-arena {
+    position: relative;
+    width: 100%;
+    height: 320px;
+
+    overflow: hidden;
+    border-radius: 20px;
+
+    background:
+        radial-gradient(circle at 50% 20%, white, transparent 70%),
+        linear-gradient(135deg, #ffe9f1, #eee8ff);
+
+    border: 1px solid #f7dce7;
+
+    margin-bottom: 25px;
+    touch-action: pan-y;
+}
+
+
+.catch-basket {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: 45px;
+    z-index: 3;
+
+    transition: left 0.06s linear;
+    user-select: none;
+}
+
+
+.falling-heart {
+    position: absolute;
+    top: -30px;
+    font-size: 25px;
+    pointer-events: none;
+
+    animation: heartFall linear forwards;
+}
+
+
+@keyframes heartFall {
+    to {
+        transform: translateY(350px) rotate(360deg);
+    }
+}
+
+
+.arena-message {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+
+    font-size: 12px;
+    color: var(--text-light);
+    pointer-events: none;
+}
+
+
+/* GAME 2: MEMORY MATCH */
+
+.memory-board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 25px 0;
+}
+
+
+.memory-card {
+    aspect-ratio: 1;
+    border-radius: 13px;
+
+    background: var(--gradient-button);
+    color: white;
+
+    font-size: 28px;
+
+    display: grid;
+    place-items: center;
+
+    transform-style: preserve-3d;
+    transition: transform 0.4s, background 0.3s;
+}
+
+
+.memory-card:hover {
+    transform: translateY(-3px);
+}
+
+
+.memory-card.flipped,
+.memory-card.matched {
+    background: #fff0f5;
+    color: var(--pink-dark);
+    border: 1px solid #f4c7d8;
+}
+
+
+.memory-card.matched {
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+
+.game-message {
+    font-size: 13px;
+    color: var(--pink-dark);
+    margin-top: 18px;
+}
+
+
+/* GAME 3: LOVE QUIZ */
+
+.quiz-progress {
+    height: 7px;
+    background: #f5e7ee;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+
+#quiz-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--gradient-button);
+    border-radius: inherit;
+    transition: width 0.4s ease;
+}
+
+
+#quiz-question-number {
+    font-size: 10px;
+    color: var(--pink-dark);
+    margin-bottom: 12px;
+}
+
+
+#quiz-question {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+
+.quiz-options {
+    display: grid;
+    gap: 12px;
+}
+
+
+.quiz-option {
+    padding: 15px;
+    border-radius: 13px;
+
+    text-align: left;
+
+    background: #fff5f8;
+    border: 1px solid #f4dce7;
+
+    color: var(--text);
+    font-size: 12px;
+
+    transition: var(--transition);
+}
+
+
+.quiz-option:hover:not(:disabled) {
+    background: #ffe4ed;
+    transform: translateX(4px);
+}
+
+
+.quiz-option.correct {
+    background: #e7f7e9;
+    border-color: #a7d8ae;
+    color: #367a43;
+}
+
+
+.quiz-option.wrong {
+    background: #fff0ee;
+    border-color: #f2b4a9;
+    color: #b65b50;
+}
+
+
+.quiz-option:disabled {
+    cursor: default;
+}
+
+
+.quiz-feedback {
+    margin: 18px 0;
+    font-size: 12px;
+    color: var(--pink-dark);
+    min-height: 20px;
+}
+
+
+.quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    font-size: 12px;
+}
+
+
+#quiz-start {
+    margin-top: 20px;
+}
+
+
+/* GAME 4: SCRATCH CARD */
+
+.scratch-container {
+    position: relative;
+    max-width: 420px;
+    height: 200px;
+
+    margin: 25px auto;
+
+    border-radius: 20px;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #ffe2ed,
+        #eee5ff
+    );
+
+    border: 2px solid white;
+    box-shadow: var(--shadow-soft);
+
+    touch-action: none;
+}
+
+
+.scratch-message {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding: 25px;
+
+    font-family: var(--font-script);
+    font-size: 35px;
+    color: var(--pink-dark);
+
+    text-align: center;
+}
+
+
+#scratch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+
+/* GAME 5: SPIN WHEEL */
+
+.wheel-container {
+    position: relative;
+    width: min(100%, 320px);
+    margin: 30px auto;
+}
+
+
+#surprise-wheel {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    border-radius: 50%;
+    filter: drop-shadow(0 10px 20px rgba(150,100,140,0.18));
+}
+
+
+.wheel-pointer {
+    position: absolute;
+    z-index: 2;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--pink-dark);
+    font-size: 28px;
+}
+
+
+/* =====================================================
+   14. GIFT BOXES
+===================================================== */
+
+.gifts-section {
+    background: #fffaf7;
+}
+
+
+.gift-grid {
+    max-width: 850px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+.gift-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    padding: 25px 12px;
+
+    border-radius: 20px;
+    background: linear-gradient(145deg, #fff, #fff0f5);
+
+    box-shadow: var(--shadow-soft);
+    border: 1px solid white;
+
+    color: var(--text);
+    transition: var(--transition);
+}
+
+
+.gift-box:hover {
+    transform: translateY(-10px) rotate(-2deg);
+    box-shadow: var(--shadow-medium);
+}
+
+
+.gift-emoji {
+    font-size: 50px;
+    transition: transform 0.4s;
+}
+
+
+.gift-box:hover .gift-emoji {
+    transform: rotate(15deg) scale(1.2);
+}
+
+
+.gift-box > span:nth-child(2) {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+.gift-box small {
+    font-size: 10px;
+    color: var(--text-light);
+}
+
+
+.gift-reveal {
+    position: relative;
+    max-width: 500px;
+    margin: 35px auto 0;
+
+    padding: 45px 25px;
+
+    background: linear-gradient(135deg, #fff0f5, #f0eaff);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+
+    animation: revealAppear 0.5s ease;
+}
+
+
+@keyframes revealAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+.close-button {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+    background: rgba(255,255,255,0.8);
+
+    color: var(--pink-dark);
+    font-size: 22px;
+}
+
+
+/* =====================================================
+   15. RUNAWAY KISS BUTTON
+===================================================== */
+
+.kiss-section {
+    background: linear-gradient(
+        135deg,
+        #fff0f5,
+        #f2ecff
+    );
+    text-align: center;
+}
+
+
+.kiss-playground {
+    position: relative;
+    max-width: 650px;
+    min-height: 180px;
+
+    margin: auto;
+}
+
+
+.kiss-button {
+    position: relative;
+
+    padding: 18px 32px;
+    border-radius: 50px;
+
+    background: var(--gradient-button);
+    color: white;
+
+    font-weight: 600;
+    font-size: 13px;
+
+    box-shadow: var(--shadow-medium);
+
+    transition:
+        left 0.25s ease,
+        top 0.25s ease,
+        transform 0.2s ease;
+}
+
+
+.kiss-button:hover {
+    transform: scale(1.05);
+}
+
+
+#kiss-message {
+    margin-top: 35px;
+    color: var(--text-light);
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   16. LOVE LETTER & ENVELOPE
+===================================================== */
+
+.letter-section {
+    background: #fffaf7;
+    text-align: center;
+}
+
+
+.envelope-container {
+    max-width: 500px;
+    margin: auto;
+    padding-top: 40px;
+}
+
+
+.envelope {
+    position: relative;
+    width: min(100%, 350px);
+    height: 230px;
+
+    margin: 0 auto 45px;
+
+    perspective: 1000px;
+}
+
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+
+    background: #e8b6ca;
+    border-radius: 8px;
+}
+
+
+.letter-paper {
+    position: absolute;
+    left: 5%;
+    bottom: 5px;
+
+    width: 90%;
+    height: 90%;
+
+    padding: 20px;
+
+    background: #fffefa;
+    border-radius: 5px;
+
+    z-index: 2;
+
+    transition: transform 1s ease;
+    overflow: hidden;
+}
+
+
+.letter-content {
+    text-align: left;
+    font-family: var(--font-heading);
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--text);
+}
+
+
+.letter-dear {
+    color: var(--pink-dark);
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+
+.letter-signature {
+    margin-top: 20px;
+}
+
+
+.letter-signature span {
+    display: block;
+    font-family: var(--font-script);
+    font-size: 24px;
+    color: var(--pink-dark);
+}
+
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left: 175px solid transparent;
+    border-right: 175px solid transparent;
+    border-top: 130px solid #f1c7d7;
+
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 4;
+}
+
+
+.envelope-front {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: #f4cadb;
+
+    clip-path: polygon(
+        0 40%,
+        50% 100%,
+        100% 40%,
+        100% 100%,
+        0 100%
+    );
+
+    z-index: 3;
+}
+
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+
+.envelope.open .letter-paper {
+    transform: translateY(-140px);
+    transition-delay: 0.5s;
+}
+
+
+.envelope-container > button {
+    margin-top: 5px;
+}
+
+
+/* =====================================================
+   17. 19 REASONS
+===================================================== */
+
+.reasons-section {
+    background: linear-gradient(
+        135deg,
+        #fff2f6,
+        #f2edff
+    );
+}
+
+
+.reasons-grid {
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+.reason-card {
+    min-height: 155px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+
+.reason-card-inner {
+    position: relative;
+    width: 100%;
+    height: 155px;
+
+    transform-style: preserve-3d;
+    transition: transform 0.65s ease;
+}
+
+
+.reason-card.flipped .reason-card-inner {
+    transform: rotateY(180deg);
+}
+
+
+.reason-front,
+.reason-back {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+
+    border-radius: 18px;
+    backface-visibility: hidden;
+
+    box-shadow: var(--shadow-soft);
+}
+
+
+.reason-front {
+    background: rgba(255,255,255,0.85);
+    color: var(--pink-dark);
+}
+
+
+.reason-front span {
+    font-family: var(--font-heading);
+    font-size: 35px;
+}
+
+
+.reason-front small {
+    margin-top: 10px;
+    font-size: 10px;
+    color: var(--text-light);
+}
+
+
+.reason-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, #f7c2d8, #e2d4ff);
+    color: var(--text-dark);
+    font-family: var(--font-heading);
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+
+.reasons-footer {
+    text-align: center;
+    font-family: var(--font-script);
+    font-size: 35px;
+    color: var(--pink-dark);
+    margin-top: 55px;
+}
+
+
+/* =====================================================
+   18. MUSIC PLAYER
+===================================================== */
+
+.music-section {
+    background: #fffaf7;
+}
+
+
+.music-card {
+    max-width: 440px;
+    margin: auto;
+
+    padding: 30px;
+
+    background: rgba(255,255,255,0.85);
+    border-radius: 28px;
+
+    box-shadow: var(--shadow-medium);
+    text-align: center;
+}
+
+
+.music-artwork {
+    width: 180px;
+    height: 180px;
+
+    margin: 0 auto 25px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 22px;
+
+    background: linear-gradient(
+        135deg,
+        #f7bad0,
+        #d7c5fa
+    );
+
+    box-shadow: 0 15px 30px rgba(180,130,170,0.2);
+}
+
+
+.music-heart {
+    color: white;
+    font-size: 75px;
+    animation: heartbeat 1.5s infinite;
+}
+
+
+.music-info > span {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--pink-dark);
+}
+
+
+.music-info h3 {
+    font-family: var(--font-heading);
+    font-size: 23px;
+    margin-top: 10px;
+}
+
+
+.music-info p {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 5px;
+}
+
+
+.music-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 25px 0;
+
+    font-size: 9px;
+    color: var(--text-light);
+}
+
+
+#music-seek {
+    width: 100%;
+    accent-color: var(--pink-dark);
+    cursor: pointer;
+}
+
+
+.music-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+
+.music-controls button {
+    background: none;
+    color: var(--text-light);
+}
+
+
+.music-controls svg {
+    width: 20px;
+}
+
+
+.music-controls .music-play-button {
+    width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--gradient-button);
+    color: white;
+
+    box-shadow: var(--shadow-soft);
+}
+
+
+.music-play-button svg {
+    width: 23px;
+}
+
+
+/* =====================================================
+   19. EASTER EGGS
+===================================================== */
+
+.easter-section {
+    background: linear-gradient(
+        135deg,
+        #fff2f6,
+        #f0eaff
+    );
+    text-align: center;
+}
+
+
+.easter-hint {
+    max-width: 420px;
+    margin: auto;
+    padding: 35px;
+
+    background: rgba(255,255,255,0.85);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow-soft);
+}
+
+
+.easter-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+
+.easter-hint h3 {
+    font-family: var(--font-heading);
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+
+.easter-hint p {
+    color: var(--text-light);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+.easter-hint > span {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 11px;
+    color: var(--pink-dark);
+    letter-spacing: 2px;
+}
+
+
+.easter-reveal {
+    max-width: 420px;
+    margin: 25px auto 0;
+    padding: 25px;
+
+    background: white;
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+
+    color: var(--pink-dark);
+    font-family: var(--font-script);
+    font-size: 30px;
+
+    animation: revealAppear 0.5s ease;
+}
+
+
+/* =====================================================
+   20. ACHIEVEMENTS
+===================================================== */
+
+.achievements-section {
+    background: #fffaf7;
+}
+
+
+.achievement-grid {
+    max-width: 900px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+.achievement-card {
+    padding: 25px 12px;
+
+    border-radius: 20px;
+    background: white;
+
+    text-align: center;
+
+    box-shadow: var(--shadow-soft);
+    border: 1px solid #f9e9ef;
+
+    transition: var(--transition);
+}
+
+
+.achievement-card:hover {
+    transform: translateY(-6px);
+}
+
+
+.achievement-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+    filter: grayscale(1);
+    opacity: 0.35;
+}
+
+
+.achievement-card.unlocked .achievement-icon {
+    filter: none;
+    opacity: 1;
+    animation: badgePop 0.5s ease;
+}
+
+
+@keyframes badgePop {
+    50% {
+        transform: scale(1.3) rotate(10deg);
+    }
+}
+
+
+.achievement-card h4 {
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+
+.achievement-card p {
+    margin-top: 7px;
+    font-size: 9px;
+    color: var(--text-light);
+}
+
+
+.achievement-stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+
+    margin-top: 40px;
+
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+
+.achievement-stats strong {
+    color: var(--pink-dark);
+}
+
+
+/* =====================================================
+   21. DAILY SURPRISE
+===================================================== */
+
+.daily-section {
+    background: linear-gradient(
+        135deg,
+        #fff0f5,
+        #eee8ff
+    );
+}
+
+
+.daily-card {
+    max-width: 650px;
+    margin: auto;
+
+    padding: 65px 35px;
+
+    border-radius: var(--radius-large);
+
+    background: rgba(255,255,255,0.75);
+    box-shadow: var(--shadow-soft);
+
+    text-align: center;
+}
+
+
+.daily-sparkle {
+    color: var(--gold);
+    font-size: 45px;
+    margin: 15px 0;
+    animation: sparkle 2s infinite;
+}
+
+
+.daily-card h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(27px, 5vw, 40px);
+    font-weight: 400;
+}
+
+
+.daily-card h2 span {
+    color: var(--pink-dark);
+    font-style: italic;
+}
+
+
+#daily-message {
+    max-width: 450px;
+    margin: 25px auto;
+
+    color: var(--text-light);
+    font-size: 13px;
+    line-height: 2;
+}
+
+
+.daily-heart {
+    font-size: 40px;
+    color: var(--pink-dark);
+}
+
+
+/* =====================================================
+   22. GRAND FINALE
+===================================================== */
+
+.finale-section {
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(circle at 50% 40%, #674e76, transparent 70%),
+        linear-gradient(135deg, #33273e, #59425e);
+
+    color: white;
+
+    overflow: hidden;
+}
+
+
+#fireworks-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+
+.finale-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+    padding: 30px;
+}
+
+
+.finale-content .eyebrow {
+    color: #f3c2d5;
+}
+
+
+.finale-heart {
+    font-size: 70px;
+    color: #f5a7c1;
+    margin: 25px 0;
+
+    animation: heartbeat 1.5s infinite;
+    filter: drop-shadow(0 0 25px rgba(255,140,180,0.5));
+}
+
+
+.finale-content h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 7vw, 65px);
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+
+.finale-content h1 span {
+    display: block;
+    color: #f7b5d0;
+    font-style: italic;
+}
+
+
+.finale-message {
+    max-width: 520px;
+    margin: 25px auto;
+
+    color: rgba(255,255,255,0.75);
+
+    font-size: 13px;
+    line-height: 2;
+}
+
+
+.forever-text {
+    font-family: var(--font-script);
+    color: #f6b4cf;
+    font-size: 60px;
+    font-weight: 400;
+    margin: 35px 0 5px;
+}
+
+
+.finale-signature {
+    color: rgba(255,255,255,0.7);
+    font-size: 11px;
+    margin-bottom: 35px;
+}
+
+
+.finale-section .primary-button {
+    background: linear-gradient(135deg, #ec92b5, #b49ae9);
+}
+
+
+/* =====================================================
+   23. FOOTER
+===================================================== */
+
+.site-footer {
+    padding: 60px 20px;
+    background: #fff8f6;
+    text-align: center;
+}
+
+
+.footer-heart {
+    font-size: 35px;
+    color: var(--pink-dark);
+    animation: heartbeat 1.5s infinite;
+}
+
+
+.site-footer h3 {
+    font-family: var(--font-script);
+    font-size: 35px;
+    color: var(--pink-dark);
+    margin: 10px 0;
+}
+
+
+.site-footer p {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-bottom: 25px;
+}
+
+
+.site-footer > span {
+    font-size: 9px;
+    color: #b5a2af;
+}
+
+
+/* =====================================================
+   24. GLOBAL MODAL
+===================================================== */
+
+.global-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 7000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(50,30,50,0.55);
+    backdrop-filter: blur(8px);
+}
+
+
+.modal-content {
+    position: relative;
+
+    width: min(100%, 450px);
+    padding: 45px 30px;
+
+    background: white;
+    border-radius: 25px;
+
+    box-shadow: var(--shadow-medium);
+
+    text-align: center;
+
+    animation: revealAppear 0.35s ease;
+}
+
+
+/* =====================================================
+   25. SCROLL REVEAL
+===================================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   26. HEART CURSOR & MOBILE RIPPLE
+===================================================== */
+
+.heart-cursor {
+    position: fixed;
+    z-index: 9998;
+    pointer-events: none;
+
+    color: var(--pink-dark);
+    font-size: 17px;
+
+    animation: cursorHeart 0.8s ease forwards;
+}
+
+
+@keyframes cursorHeart {
+    to {
+        transform: translateY(-35px) scale(0.2) rotate(30deg);
+        opacity: 0;
+    }
+}
+
+
+.tap-heart {
+    position: fixed;
+    z-index: 9998;
+    pointer-events: none;
+
+    color: var(--pink-dark);
+    font-size: 22px;
+
+    animation: tapHeart 0.8s ease forwards;
+}
+
+
+@keyframes tapHeart {
+    to {
+        transform: translateY(-60px) scale(1.6);
+        opacity: 0;
+    }
+}
+
+
+.tap-ripple {
+    position: fixed;
+    z-index: 9997;
+    pointer-events: none;
+
+    width: 20px;
+    height: 20px;
+
+    border: 2px solid var(--pink);
+    border-radius: 50%;
+
+    animation: ripple 0.6s ease-out forwards;
+}
+
+
+@keyframes ripple {
+    to {
+        transform: scale(5);
+        opacity: 0;
+    }
+}
+
+
+/* =====================================================
+   27. SPARKLES & FLOATING EFFECTS
+===================================================== */
+
+.sparkle {
+    position: absolute;
+    pointer-events: none;
+    color: #e8b8cc;
+    animation: sparkleFloat 3s ease-in-out infinite;
+}
+
+
+@keyframes sparkleFloat {
+    0%, 100% {
+        transform: scale(0.7) rotate(0);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: scale(1.3) rotate(180deg);
+        opacity: 1;
+    }
+}
+
+
+/* =====================================================
+   28. ANIMATION HELPERS
+===================================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    70% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =====================================================
+   29. TABLET RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .section {
+        padding: 90px 5%;
+    }
+
+
+    .photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
+    .reasons-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+
+    .achievement-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+
+    .gift-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =====================================================
+   30. MOBILE RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 600px) {
+
+    html {
+        scroll-padding-top: 80px;
+    }
+
+
+    .section {
+        padding: 80px 20px;
+    }
+
+
+    .section-heading {
+        margin-bottom: 45px;
+    }
+
+
+    .section-heading h2 {
+        font-size: 32px;
+    }
+
+
+    /* NAVIGATION */
+
+    .mini-nav {
+        top: 10px;
+        height: 57px;
+        padding: 0 15px;
+        width: 94%;
+    }
+
+
+    .nav-logo {
+        font-size: 27px;
+    }
+
+
+    .nav-links {
+        gap: clamp(10px, 3vw, 18px);
+    }
+
+
+    .nav-links a svg {
+        width: 16px;
+        height: 16px;
+    }
+
+
+    .music-toggle {
+        width: 34px;
+        height: 34px;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        min-height: 100svh;
+        padding-top: 130px;
+        padding-bottom: 80px;
+    }
+
+
+    .hero-title {
+        font-size: clamp(37px, 10vw, 55px);
+    }
+
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+
+    .hero-floating-elements span {
+        font-size: 25px;
+    }
+
+
+    /* COUNTDOWN */
+
+    .countdown-grid {
+        gap: 10px;
+    }
+
+
+    .countdown-card {
+        padding: 20px 5px;
+        border-radius: 15px;
+    }
+
+
+    .countdown-card span {
+        font-size: 30px;
+    }
+
+
+    .countdown-card small {
+        font-size: 8px;
+    }
+
+
+    .relationship-stats {
+        gap: 12px;
+        margin-top: 45px;
+    }
+
+
+    .stat-card {
+        padding: 23px 8px;
+    }
+
+
+    .stat-card span {
+        font-size: 27px;
+    }
+
+
+    .stat-card p {
+        font-size: 9px;
+    }
+
+
+    /* CAKE */
+
+    .cake-container {
+        padding: 25px 12px;
+    }
+
+
+    .birthday-cake {
+        transform: scale(0.85);
+        margin: 30px auto 15px;
+    }
+
+
+    .cake-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+
+    .cake-actions button {
+        width: 100%;
+    }
+
+
+    /* TIMELINE */
+
+    .timeline::before {
+        left: 17px;
+    }
+
+
+    .timeline-item {
+        padding-left: 52px;
+        margin-bottom: 35px;
+    }
+
+
+    .timeline-marker {
+        left: 0;
+        width: 36px;
+        height: 36px;
+    }
+
+
+    .timeline-card {
+        padding: 22px 17px;
+    }
+
+
+    .timeline-card h3 {
+        font-size: 21px;
+    }
+
+
+    .timeline-photo {
+        height: 140px;
+    }
+
+
+    /* GALLERY */
+
+    .photo-gallery {
+        gap: 13px;
+    }
+
+
+    .gallery-card {
+        padding: 7px;
+    }
+
+
+    .gallery-caption {
+        padding: 10px 3px 5px;
+    }
+
+
+    .gallery-caption p {
+        font-size: 18px;
+    }
+
+
+    .lightbox {
+        padding: 15px;
+    }
+
+
+    .lightbox img {
+        max-width: 85vw;
+        max-height: 75vh;
+    }
+
+
+    #lightbox-prev {
+        left: 8px;
+    }
+
+
+    #lightbox-next {
+        right: 8px;
+    }
+
+
+    /* GAMES */
+
+    .game-selector {
+        gap: 8px;
+    }
+
+
+    .game-tab {
+        padding: 10px 13px;
+        font-size: 10px;
+    }
+
+
+    .game-panel {
+        padding: 23px 15px;
+        border-radius: 22px;
+    }
+
+
+    .game-intro h3 {
+        font-size: 23px;
+    }
+
+
+    .catch-arena {
+        height: 280px;
+    }
+
+
+    .memory-board {
+        gap: 8px;
+    }
+
+
+    .memory-card {
+        font-size: 23px;
+    }
+
+
+    #quiz-question {
+        font-size: 19px;
+    }
+
+
+    .scratch-container {
+        height: 180px;
+    }
+
+
+    .scratch-message {
+        font-size: 29px;
+    }
+
+
+    .wheel-container {
+        width: min(100%, 290px);
+    }
+
+
+    /* GIFTS */
+
+    .gift-grid {
+        gap: 12px;
+    }
+
+
+    .gift-box {
+        padding: 22px 8px;
+    }
+
+
+    .gift-emoji {
+        font-size: 40px;
+    }
+
+
+    /* KISS */
+
+    .kiss-playground {
+        min-height: 190px;
+    }
+
+
+    .kiss-button {
+        font-size: 11px;
+        padding: 16px 22px;
+    }
+
+
+    /* LETTER */
+
+    .envelope {
+        transform: scale(0.85);
+        transform-origin: top center;
+        margin-bottom: 5px;
+    }
+
+
+    .letter-paper {
+        padding: 12px;
+    }
+
+
+    .letter-content {
+        font-size: 10px;
+    }
+
+
+    .envelope-flap {
+        border-left-width: 50%;
+        border-right-width: 50%;
+    }
+
+
+    /* REASONS */
+
+    .reasons-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+
+    .reason-card,
+    .reason-card-inner {
+        min-height: 140px;
+        height: 140px;
+    }
+
+
+    .reason-back {
+        font-size: 12px;
+    }
+
+
+    .reasons-footer {
+        font-size: 28px;
+    }
+
+
+    /* MUSIC */
+
+    .music-card {
+        padding: 25px 17px;
+    }
+
+
+    .music-artwork {
+        width: 150px;
+        height: 150px;
+    }
+
+
+    /* ACHIEVEMENTS */
+
+    .achievement-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+
+    .achievement-card {
+        padding: 20px 8px;
+    }
+
+
+    .achievement-stats {
+        gap: 15px;
+        font-size: 10px;
+    }
+
+
+    /* FINALE */
+
+    .finale-section {
+        min-height: 100svh;
+    }
+
+
+    .finale-content {
+        padding: 15px;
+    }
+
+
+    .finale-message {
+        font-size: 12px;
+    }
+
+
+    .forever-text {
+        font-size: 50px;
+    }
+
+
+    /* FOOTER */
+
+    .site-footer {
+        padding: 45px 20px;
+    }
+
+}
+
+
+/* =====================================================
+   31. SMALL MOBILE DEVICES
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .nav-links {
+        gap: 9px;
+    }
+
+
+    .nav-links a svg {
+        width: 14px;
+        height: 14px;
+    }
+
+
+    .section {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+
+    .countdown-card span {
+        font-size: 25px;
+    }
+
+
+    .game-tab {
+        padding: 9px 10px;
+        font-size: 9px;
+    }
+
+
+    .gift-emoji {
+        font-size: 35px;
+    }
+
+}
+
+
+/* =====================================================
+   32. TOUCH DEVICE OPTIMIZATION
+===================================================== */
+
+@media (hover: none) {
+
+    .gallery-card:hover,
+    .gift-box:hover,
+    .timeline-card:hover,
+    .countdown-card:hover {
+        transform: none;
+    }
+
+
+    .primary-button:hover,
+    .secondary-button:hover {
+        transform: none;
+    }
+
+
+    .memory-card:hover {
+        transform: none;
+    }
+
+}
+
+
+/* =====================================================
+   33. REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+
+}
