@@ -1,0 +1,1364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#fff0f5">
+    <meta name="description" content="A little universe made with love, just for Saru. Happy 19th Birthday, Motulu!">
+
+    <title>For Saru ♡ | A Little Universe of Love</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <!-- Lucide icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         GLOBAL EFFECTS
+    =========================================== -->
+
+    <div id="progress-bar"></div>
+
+    <div class="background-effects">
+        <div class="gradient-orb orb-one"></div>
+        <div class="gradient-orb orb-two"></div>
+        <div class="gradient-orb orb-three"></div>
+    </div>
+
+    <div id="particle-container"></div>
+    <div id="cursor-trail"></div>
+
+    <!-- ==========================================
+         CINEMATIC INTRO SCREEN
+    =========================================== -->
+
+    <div id="intro-screen" class="intro-screen">
+
+        <div class="intro-content">
+
+            <div class="intro-heart">
+                ♡
+            </div>
+
+            <p class="intro-small">A little something made with love</p>
+
+            <h1 class="intro-title">
+                For my
+                <span>Motulu</span>
+            </h1>
+
+            <p class="intro-description">
+                A tiny universe, created just for you.
+            </p>
+
+            <button id="open-surprise" class="primary-button">
+                <span>Tap to open your surprise</span>
+                <i data-lucide="heart"></i>
+            </button>
+
+            <p class="intro-footer">
+                Made with endless love ♡
+            </p>
+
+        </div>
+
+        <div class="intro-floating-hearts">
+            <span>♡</span>
+            <span>♥</span>
+            <span>♡</span>
+            <span>♥</span>
+            <span>♡</span>
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         MAIN WEBSITE
+    =========================================== -->
+
+    <main id="main-content" class="main-content hidden">
+
+
+        <!-- ======================================
+             STICKY NAVIGATION
+        ======================================= -->
+
+        <nav class="mini-nav">
+
+            <a href="#home" class="nav-logo">
+                S<span>♡</span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="#home" aria-label="Home">
+                    <i data-lucide="house"></i>
+                </a>
+
+                <a href="#story" aria-label="Our story">
+                    <i data-lucide="heart"></i>
+                </a>
+
+                <a href="#gallery" aria-label="Gallery">
+                    <i data-lucide="images"></i>
+                </a>
+
+                <a href="#games" aria-label="Games">
+                    <i data-lucide="gamepad-2"></i>
+                </a>
+
+                <a href="#letter" aria-label="Love letter">
+                    <i data-lucide="mail"></i>
+                </a>
+
+                <a href="#finale" aria-label="Final surprise">
+                    <i data-lucide="sparkles"></i>
+                </a>
+
+            </div>
+
+            <button id="music-toggle" class="music-toggle" aria-label="Toggle music">
+                <i data-lucide="volume-2"></i>
+            </button>
+
+        </nav>
+
+
+        <!-- ======================================
+             HERO SECTION
+        ======================================= -->
+
+        <section id="home" class="hero section">
+
+            <div class="hero-stars"></div>
+
+            <div class="hero-floating-elements">
+                <span class="floating-element">♡</span>
+                <span class="floating-element">✧</span>
+                <span class="floating-element">♥</span>
+                <span class="floating-element">✦</span>
+                <span class="floating-element">♡</span>
+            </div>
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    ✧ THE MOST SPECIAL DAY ✧
+                </span>
+
+                <p class="hero-pretitle">
+                    To the girl who makes my world beautiful
+                </p>
+
+                <h1 class="hero-title">
+                    Happy Birthday,
+                    <span id="typing-name">Saru</span>
+                    <span class="hero-heart">♡</span>
+                </h1>
+
+                <h2 class="hero-nickname">
+                    My Motulu
+                </h2>
+
+                <p class="hero-description">
+                    Today the universe celebrates the day
+                    someone incredibly special was born.
+                    And I get to call her mine.
+                </p>
+
+                <div class="hero-age">
+                    <span>19</span>
+                    <div>
+                        <p>YEARS OF</p>
+                        <p>BEING AMAZING</p>
+                    </div>
+                </div>
+
+                <a href="#birthday" class="primary-button">
+                    Explore your surprise
+                    <i data-lucide="arrow-down"></i>
+                </a>
+
+                <p class="hero-bottom-text">
+                    Scroll down, birthday girl ♡
+                </p>
+
+            </div>
+
+            <div class="hero-scroll-indicator">
+                <span></span>
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             BIRTHDAY COUNTDOWN
+        ======================================= -->
+
+        <section id="birthday" class="section countdown-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">TIME FLIES, LOVE STAYS</span>
+
+                <h2>
+                    Every second with you
+                    <span>is special.</span>
+                </h2>
+
+                <p>Some moments deserve their own little countdown.</p>
+
+            </div>
+
+            <div class="countdown-grid">
+
+                <div class="countdown-card">
+                    <span id="count-days">00</span>
+                    <small>Days</small>
+                </div>
+
+                <div class="countdown-card">
+                    <span id="count-hours">00</span>
+                    <small>Hours</small>
+                </div>
+
+                <div class="countdown-card">
+                    <span id="count-minutes">00</span>
+                    <small>Minutes</small>
+                </div>
+
+                <div class="countdown-card">
+                    <span id="count-seconds">00</span>
+                    <small>Seconds</small>
+                </div>
+
+            </div>
+
+            <p id="birthday-countdown-message" class="countdown-message">
+                Counting down to another beautiful birthday ♡
+            </p>
+
+
+            <div class="relationship-stats">
+
+                <div class="stat-card">
+
+                    <i data-lucide="heart"></i>
+
+                    <span id="couple-days">000</span>
+
+                    <p>Days of togetherness</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i data-lucide="calendar-heart"></i>
+
+                    <span id="anniversary-days">000</span>
+
+                    <p>Days until our anniversary</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             BIRTHDAY CAKE
+        ======================================= -->
+
+        <section id="cake" class="section cake-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">MAKE A WISH</span>
+
+                <h2>
+                    One cake.
+                    <span>One birthday girl.</span>
+                </h2>
+
+                <p>
+                    Close your eyes, make a wish and let the magic happen.
+                </p>
+
+            </div>
+
+            <div class="cake-container">
+
+                <div class="cake-sparkles">✦ ✧ ✦</div>
+
+                <div id="birthday-cake" class="birthday-cake">
+
+                    <div class="cake-candles">
+
+                        <div class="candle" data-candle="1">
+                            <div class="flame"></div>
+                        </div>
+
+                        <div class="candle" data-candle="2">
+                            <div class="flame"></div>
+                        </div>
+
+                        <div class="candle" data-candle="3">
+                            <div class="flame"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="cake-top"></div>
+                    <div class="cake-middle"></div>
+                    <div class="cake-bottom"></div>
+
+                    <div class="cake-plate"></div>
+
+                </div>
+
+                <p id="cake-instruction">
+                    Tap the cake to light your candles ♡
+                </p>
+
+                <div class="cake-actions">
+
+                    <button id="light-candles" class="primary-button">
+                        Light candles 🕯️
+                    </button>
+
+                    <button id="blow-candles" class="secondary-button" disabled>
+                        Blow them out 💨
+                    </button>
+
+                </div>
+
+                <button id="mic-blow" class="text-button">
+                    <i data-lucide="mic"></i>
+                    Try blowing through your microphone
+                </button>
+
+                <p id="cake-wish" class="cake-wish"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             OUR STORY TIMELINE
+        ======================================= -->
+
+        <section id="story" class="section story-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">CHAPTERS OF US</span>
+
+                <h2>
+                    Our little
+                    <span>love story.</span>
+                </h2>
+
+                <p>
+                    Three birthdays, countless memories,
+                    and a story still being written.
+                </p>
+
+            </div>
+
+
+            <div class="timeline">
+
+                <article class="timeline-item">
+
+                    <div class="timeline-marker">♡</div>
+
+                    <div class="timeline-card">
+
+                        <span class="timeline-date">28 APRIL</span>
+
+                        <h3>The day we began</h3>
+
+                        <div class="timeline-photo placeholder-photo">
+                            <span>📸</span>
+                            <small>Our beginning</small>
+                        </div>
+
+                        <p>
+                            One date, two people, and a beautiful
+                            story that became ours.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="timeline-item">
+
+                    <div class="timeline-marker">✧</div>
+
+                    <div class="timeline-card">
+
+                        <span class="timeline-date">YEAR ONE</span>
+
+                        <h3>Our first chapter</h3>
+
+                        <div class="timeline-photo placeholder-photo">
+                            <span>💕</span>
+                            <small>First memories</small>
+                        </div>
+
+                        <p>
+                            Everything was new, exciting,
+                            and filled with little reasons to smile.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="timeline-item">
+
+                    <div class="timeline-marker">😅</div>
+
+                    <div class="timeline-card">
+
+                        <span class="timeline-date">28 AUGUST</span>
+
+                        <h3>The Almost-Kiss Incident</h3>
+
+                        <div class="timeline-photo placeholder-photo">
+                            <span>🙈</span>
+                            <small>That legendary moment</small>
+                        </div>
+
+                        <p>
+                            Someone had a plan. Someone had other plans.
+                            And that became one of our funniest memories.
+                            Your rules, your timing, always. 😌
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="timeline-item">
+
+                    <div class="timeline-marker">♡</div>
+
+                    <div class="timeline-card">
+
+                        <span class="timeline-date">YEAR TWO</span>
+
+                        <h3>Growing together</h3>
+
+                        <div class="timeline-photo placeholder-photo">
+                            <span>🌷</span>
+                            <small>More beautiful memories</small>
+                        </div>
+
+                        <p>
+                            A thousand little moments,
+                            more laughter, and more reasons to love you.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="timeline-item">
+
+                    <div class="timeline-marker">♥</div>
+
+                    <div class="timeline-card">
+
+                        <span class="timeline-date">YEAR THREE</span>
+
+                        <h3>Three birthdays together</h3>
+
+                        <div class="timeline-photo placeholder-photo">
+                            <span>🎂</span>
+                            <small>Our third birthday together</small>
+                        </div>
+
+                        <p>
+                            Another birthday to celebrate you,
+                            another chapter to cherish.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="timeline-item">
+
+                    <div class="timeline-marker">∞</div>
+
+                    <div class="timeline-card">
+
+                        <span class="timeline-date">THE FUTURE</span>
+
+                        <h3>The next chapter</h3>
+
+                        <div class="timeline-photo placeholder-photo">
+                            <span>✨</span>
+                            <small>To be continued...</small>
+                        </div>
+
+                        <p>
+                            More adventures, more dreams,
+                            more memories, and hopefully
+                            countless more birthdays together.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             PHOTO GALLERY
+        ======================================= -->
+
+        <section id="gallery" class="section gallery-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">LITTLE PIECES OF FOREVER</span>
+
+                <h2>
+                    My favourite
+                    <span>photographs.</span>
+                </h2>
+
+                <p>
+                    Because every picture has a story.
+                </p>
+
+            </div>
+
+            <div id="photo-gallery" class="photo-gallery">
+
+                <div class="gallery-card" data-image="assets/images/photo1.jpg">
+                    <img src="assets/images/photo1.jpg" alt="Our first memory" loading="lazy">
+                    <div class="gallery-caption">
+                        <span>♡</span>
+                        <p>My favourite smile</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card" data-image="assets/images/photo2.jpg">
+                    <img src="assets/images/photo2.jpg" alt="A special memory" loading="lazy">
+                    <div class="gallery-caption">
+                        <span>✧</span>
+                        <p>A little happiness</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card" data-image="assets/images/photo3.jpg">
+                    <img src="assets/images/photo3.jpg" alt="A beautiful moment" loading="lazy">
+                    <div class="gallery-caption">
+                        <span>♥</span>
+                        <p>Us, being us</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card" data-image="assets/images/photo4.jpg">
+                    <img src="assets/images/photo4.jpg" alt="Our memories" loading="lazy">
+                    <div class="gallery-caption">
+                        <span>♡</span>
+                        <p>One for the memories</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card" data-image="assets/images/photo5.jpg">
+                    <img src="assets/images/photo5.jpg" alt="A lovely memory" loading="lazy">
+                    <div class="gallery-caption">
+                        <span>🌷</span>
+                        <p>My happy place</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card" data-image="assets/images/photo6.jpg">
+                    <img src="assets/images/photo6.jpg" alt="Another special moment" loading="lazy">
+                    <div class="gallery-caption">
+                        <span>∞</span>
+                        <p>To many more</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GALLERY LIGHTBOX -->
+
+        <div id="lightbox" class="lightbox hidden">
+
+            <button id="lightbox-close" aria-label="Close image">
+                ×
+            </button>
+
+            <button id="lightbox-prev" aria-label="Previous image">
+                ‹
+            </button>
+
+            <img id="lightbox-image" src="" alt="Gallery preview">
+
+            <button id="lightbox-next" aria-label="Next image">
+                ›
+            </button>
+
+        </div>
+
+
+        <!-- ======================================
+             MINI GAMES
+        ======================================= -->
+
+        <section id="games" class="section games-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">LET'S HAVE SOME FUN</span>
+
+                <h2>
+                    A little
+                    <span>playtime.</span>
+                </h2>
+
+                <p>
+                    Birthday girls deserve extra entertainment.
+                </p>
+
+            </div>
+
+
+            <!-- GAME SELECTOR -->
+
+            <div class="game-selector">
+
+                <button class="game-tab active" data-game="catch-game">
+                    💗 Catch Hearts
+                </button>
+
+                <button class="game-tab" data-game="memory-game">
+                    🧠 Memory
+                </button>
+
+                <button class="game-tab" data-game="quiz-game">
+                    💌 Love Quiz
+                </button>
+
+                <button class="game-tab" data-game="scratch-game">
+                    🎁 Scratch Card
+                </button>
+
+                <button class="game-tab" data-game="wheel-game">
+                    🎡 Spin Wheel
+                </button>
+
+            </div>
+
+
+            <!-- GAME 1: CATCH HEARTS -->
+
+            <div id="catch-game" class="game-panel active">
+
+                <div class="game-intro">
+
+                    <h3>Catch the Hearts 💗</h3>
+
+                    <p>
+                        Catch as many falling hearts as possible.
+                    </p>
+
+                </div>
+
+                <div class="game-score">
+                    Score: <span id="catch-score">0</span>
+                    <span class="game-timer">
+                        Time: <span id="catch-time">30</span>s
+                    </span>
+                </div>
+
+                <div id="catch-arena" class="catch-arena">
+
+                    <div id="catch-basket" class="catch-basket">
+                        🧺
+                    </div>
+
+                    <p class="arena-message">
+                        Press start to play!
+                    </p>
+
+                </div>
+
+                <button id="start-catch" class="primary-button">
+                    Start catching ♡
+                </button>
+
+            </div>
+
+
+            <!-- GAME 2: MEMORY MATCH -->
+
+            <div id="memory-game" class="game-panel hidden">
+
+                <div class="game-intro">
+
+                    <h3>Memory Match 🧠</h3>
+
+                    <p>
+                        Find all the matching pairs.
+                    </p>
+
+                </div>
+
+                <div class="game-score">
+                    Moves: <span id="memory-moves">0</span>
+                    <span>
+                        Matches: <span id="memory-matches">0</span>/6
+                    </span>
+                </div>
+
+                <div id="memory-board" class="memory-board">
+
+                    <!-- Cards generated by JavaScript -->
+
+                </div>
+
+                <button id="restart-memory" class="secondary-button">
+                    Play again ↻
+                </button>
+
+                <p id="memory-message" class="game-message"></p>
+
+            </div>
+
+
+            <!-- GAME 3: LOVE QUIZ -->
+
+            <div id="quiz-game" class="game-panel hidden">
+
+                <div class="game-intro">
+
+                    <h3>How well do you know us? 💌</h3>
+
+                    <p>
+                        Let's see how much you remember.
+                    </p>
+
+                </div>
+
+                <div class="quiz-progress">
+                    <div id="quiz-progress-fill"></div>
+                </div>
+
+                <p id="quiz-question-number">Question 1</p>
+
+                <h3 id="quiz-question">
+                    Ready for the quiz?
+                </h3>
+
+                <div id="quiz-options" class="quiz-options">
+
+                    <!-- Options generated by JavaScript -->
+
+                </div>
+
+                <p id="quiz-feedback" class="quiz-feedback"></p>
+
+                <div class="quiz-footer">
+
+                    <span>
+                        Score: <strong id="quiz-score">0</strong>
+                    </span>
+
+                    <button id="quiz-next" class="primary-button hidden">
+                        Next question →
+                    </button>
+
+                </div>
+
+                <button id="quiz-start" class="secondary-button">
+                    Start quiz ♡
+                </button>
+
+            </div>
+
+
+            <!-- GAME 4: SCRATCH CARD -->
+
+            <div id="scratch-game" class="game-panel hidden">
+
+                <div class="game-intro">
+
+                    <h3>A little secret for you ✨</h3>
+
+                    <p>
+                        Scratch away the pink to reveal your message.
+                    </p>
+
+                </div>
+
+                <div class="scratch-container">
+
+                    <div id="scratch-message" class="scratch-message">
+                        You're my favourite person.
+                        Happy Birthday, Motulu! ♡
+                    </div>
+
+                    <canvas id="scratch-canvas"></canvas>
+
+                </div>
+
+                <button id="reset-scratch" class="secondary-button">
+                    Scratch again ↻
+                </button>
+
+            </div>
+
+
+            <!-- GAME 5: SPIN WHEEL -->
+
+            <div id="wheel-game" class="game-panel hidden">
+
+                <div class="game-intro">
+
+                    <h3>Wheel of Surprises 🎡</h3>
+
+                    <p>
+                        What surprise are you getting today?
+                    </p>
+
+                </div>
+
+                <div class="wheel-container">
+
+                    <div class="wheel-pointer">▼</div>
+
+                    <canvas id="surprise-wheel" width="320" height="320"></canvas>
+
+                </div>
+
+                <button id="spin-wheel" class="primary-button">
+                    Spin the wheel ♡
+                </button>
+
+                <p id="wheel-result" class="game-message"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             SURPRISE GIFT BOXES
+        ======================================= -->
+
+        <section id="gifts" class="section gifts-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">OPEN WHENEVER YOU WANT</span>
+
+                <h2>
+                    Little boxes of
+                    <span>love.</span>
+                </h2>
+
+                <p>
+                    Each box holds a little surprise.
+                </p>
+
+            </div>
+
+            <div class="gift-grid">
+
+                <button class="gift-box" data-gift="0">
+                    <span class="gift-emoji">🎁</span>
+                    <span>Box No. 1</span>
+                    <small>Open me</small>
+                </button>
+
+                <button class="gift-box" data-gift="1">
+                    <span class="gift-emoji">🎀</span>
+                    <span>Box No. 2</span>
+                    <small>Something sweet</small>
+                </button>
+
+                <button class="gift-box" data-gift="2">
+                    <span class="gift-emoji">💝</span>
+                    <span>Box No. 3</span>
+                    <small>A little promise</small>
+                </button>
+
+                <button class="gift-box" data-gift="3">
+                    <span class="gift-emoji">🌷</span>
+                    <span>Box No. 4</span>
+                    <small>For my Motulu</small>
+                </button>
+
+            </div>
+
+            <div id="gift-reveal" class="gift-reveal hidden">
+
+                <button id="gift-close" class="close-button">
+                    ×
+                </button>
+
+                <div id="gift-content"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             RUNAWAY KISS BUTTON
+        ======================================= -->
+
+        <section id="kiss-section" class="section kiss-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">ONE TINY QUESTION</span>
+
+                <h2>
+                    Can I have a
+                    <span>kiss? 😘</span>
+                </h2>
+
+                <p>
+                    Only if you want to, birthday girl.
+                </p>
+
+            </div>
+
+            <div class="kiss-playground">
+
+                <button id="kiss-button" class="kiss-button">
+                    Give Motulu a kiss 😘
+                </button>
+
+                <p id="kiss-message">
+                    Hehe, try catching this button!
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             LOVE LETTER
+        ======================================= -->
+
+        <section id="letter" class="section letter-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">SOME WORDS FROM MY HEART</span>
+
+                <h2>
+                    A letter for
+                    <span>you.</span>
+                </h2>
+
+                <p>
+                    Something I wanted you to read.
+                </p>
+
+            </div>
+
+            <div class="envelope-container">
+
+                <div id="envelope" class="envelope">
+
+                    <div class="envelope-back"></div>
+
+                    <div class="letter-paper">
+
+                        <div class="letter-content">
+
+                            <p class="letter-dear">
+                                My dearest Saru,
+                            </p>
+
+                            <div id="letter-text"></div>
+
+                            <p class="letter-signature">
+                                Forever yours,
+                                <span>Your Boy ♡</span>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="envelope-flap"></div>
+
+                    <div class="envelope-front"></div>
+
+                </div>
+
+                <button id="open-letter" class="primary-button">
+                    Open my letter 💌
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             19 REASONS
+        ======================================= -->
+
+        <section id="reasons" class="section reasons-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">19 LOOKS BEAUTIFUL ON YOU</span>
+
+                <h2>
+                    19 reasons why
+                    <span>I love you.</span>
+                </h2>
+
+                <p>
+                    One for every year of your beautiful life.
+                </p>
+
+            </div>
+
+            <div id="reasons-grid" class="reasons-grid">
+
+                <!-- Cards generated through JavaScript -->
+
+            </div>
+
+            <p class="reasons-footer">
+                And honestly, 19 isn't even enough. ♡
+            </p>
+
+        </section>
+
+
+        <!-- ======================================
+             MUSIC PLAYER
+        ======================================= -->
+
+        <section id="music" class="section music-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">OUR LITTLE SOUNDTRACK</span>
+
+                <h2>
+                    A song that
+                    <span>reminds me of you.</span>
+                </h2>
+
+            </div>
+
+            <div class="music-card">
+
+                <div class="music-artwork">
+                    <div class="music-heart">♥</div>
+                </div>
+
+                <div class="music-info">
+
+                    <span>PLAYING WITH LOVE</span>
+
+                    <h3 id="song-title">Our Special Song</h3>
+
+                    <p id="song-artist">For Saru ♡</p>
+
+                </div>
+
+                <div class="music-progress">
+
+                    <span id="song-current">0:00</span>
+
+                    <input type="range" id="music-seek" min="0" max="100" value="0" aria-label="Seek music">
+
+                    <span id="song-duration">0:00</span>
+
+                </div>
+
+                <div class="music-controls">
+
+                    <button id="music-prev" aria-label="Previous song">
+                        <i data-lucide="skip-back"></i>
+                    </button>
+
+                    <button id="music-play" class="music-play-button" aria-label="Play music">
+                        <i data-lucide="play"></i>
+                    </button>
+
+                    <button id="music-next" aria-label="Next song">
+                        <i data-lucide="skip-forward"></i>
+                    </button>
+
+                </div>
+
+                <audio id="background-audio" preload="metadata">
+                    <source src="assets/audio/our-song.mp3" type="audio/mpeg">
+                </audio>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             EASTER EGGS
+        ======================================= -->
+
+        <section id="easter-eggs" class="section easter-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">PSSST... A LITTLE SECRET</span>
+
+                <h2>
+                    There's more
+                    <span>to discover.</span>
+                </h2>
+
+                <p>
+                    This website has a few hidden surprises.
+                </p>
+
+            </div>
+
+            <div class="easter-hint">
+
+                <div class="easter-icon">🔐</div>
+
+                <h3>Secret mission</h3>
+
+                <p>
+                    Some things are hidden in plain sight.
+                    Explore a little.
+                </p>
+
+                <span>Hint: 28aug</span>
+
+            </div>
+
+            <div id="easter-reveal" class="easter-reveal hidden">
+                <p id="easter-message"></p>
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             ACHIEVEMENTS
+        ======================================= -->
+
+        <section id="achievements" class="section achievements-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">YOUR LITTLE TROPHY ROOM</span>
+
+                <h2>
+                    Motulu's
+                    <span>achievements.</span>
+                </h2>
+
+                <p>
+                    Every little adventure deserves a badge.
+                </p>
+
+            </div>
+
+            <div id="achievement-grid" class="achievement-grid">
+
+                <!-- Achievements generated through JavaScript -->
+
+            </div>
+
+            <div class="achievement-stats">
+
+                <p>
+                    Badges unlocked:
+                    <strong id="badges-count">0</strong>
+                </p>
+
+                <p>
+                    Best heart-catching score:
+                    <strong id="best-score">0</strong>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             SURPRISE OF THE DAY
+        ======================================= -->
+
+        <section id="daily-surprise" class="section daily-section">
+
+            <div class="daily-card">
+
+                <span class="eyebrow">A LITTLE DAILY REMINDER</span>
+
+                <div class="daily-sparkle">✧</div>
+
+                <h2>
+                    Today's little
+                    <span>surprise.</span>
+                </h2>
+
+                <p id="daily-message"></p>
+
+                <span class="daily-heart">♡</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             GRAND FINALE
+        ======================================= -->
+
+        <section id="finale" class="section finale-section">
+
+            <canvas id="fireworks-canvas"></canvas>
+
+            <div class="finale-content">
+
+                <span class="eyebrow">UNTIL THE END OF THE UNIVERSE</span>
+
+                <div class="finale-heart">
+                    ♥
+                </div>
+
+                <h1>
+                    Happy 19th Birthday,
+                    <span>Saru.</span>
+                </h1>
+
+                <p class="finale-message">
+                    I hope your 19th year is filled with
+                    happiness, adventures, beautiful dreams
+                    and everything your heart wishes for.
+                </p>
+
+                <h2 class="forever-text">
+                    Forever yours.
+                </h2>
+
+                <p class="finale-signature">
+                    With all my love ♡
+                </p>
+
+                <button id="replay-journey" class="primary-button">
+                    <i data-lucide="refresh-cw"></i>
+                    Replay our journey
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             FOOTER
+        ======================================= -->
+
+        <footer class="site-footer">
+
+            <div class="footer-heart">♡</div>
+
+            <h3>Made for Saru.</h3>
+
+            <p>
+                One girl. One story. A million little reasons to smile.
+            </p>
+
+            <span>
+                © Made with love, just for you.
+            </span>
+
+        </footer>
+
+
+    </main>
+
+
+    <!-- ==========================================
+         GLOBAL MODAL
+    =========================================== -->
+
+    <div id="global-modal" class="global-modal hidden">
+
+        <div class="modal-content">
+
+            <button id="modal-close" class="close-button">
+                ×
+            </button>
+
+            <div id="modal-body"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         SCRIPT
+    =========================================== -->
+
+    <script src="script.js"></script>
+
+    <script>
+        // Initialize icons after HTML is loaded.
+        document.addEventListener("DOMContentLoaded", () => {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+    </script>
+
+</body>
+</html>
+1
